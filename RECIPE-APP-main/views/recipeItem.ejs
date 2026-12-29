@@ -1,0 +1,32 @@
+<%- include('partials/navbar') %>
+<article class="panel wide">
+  <div class="photo big">🥘<% if (recipe.imageUrl) { %><img src="<%= recipe.imageUrl %>" alt="<%= recipe.title %>"><% } %></div>
+  <h1><%= recipe.title %></h1>
+  <p>By <%= recipe.author ? recipe.author.username : 'unknown' %></p>
+  <h2>Ingredients</h2>
+  <ul><% recipe.ingredients.split('\n').filter(i => i.trim()).forEach(i => { %><li><%= i %></li><% }) %></ul>
+  <h2>Instructions</h2>
+  <p class="pre"><%= recipe.instructions %></p>
+
+  <% if (canManage(user, recipe.author && recipe.author._id)) { %>
+    <div class="actions">
+      <a class="btn" href="/recipes/<%= recipe.id %>/edit">Edit recipe</a>
+      <form method="post" action="/recipes/<%= recipe.id %>/delete" onsubmit="return confirm('Delete this recipe?')"><button class="danger">Delete recipe</button></form>
+    </div>
+  <% } %>
+
+  <h2>Comments</h2>
+  <% comments.forEach(c => { %>
+    <div class="comment">
+      <p><strong><%= c.user ? c.user.username : 'unknown' %></strong>: <%= c.text %></p>
+      <% if (canManage(user, c.user && c.user._id)) { %>
+        <form method="post" action="/comments/<%= c.id %>/delete"><button class="danger">Delete</button></form>
+      <% } %>
+    </div>
+  <% }) %>
+  <form method="post" action="/recipes/<%= recipe.id %>/comments">
+    <label>Your comment <textarea name="text" rows="3" required></textarea></label>
+    <button>Post comment</button>
+  </form>
+</article>
+<%- include('partials/footer') %>

@@ -1,0 +1,9 @@
+<%- include('partials/navbar') %>
+<form class="panel" method="post" action="/register">
+  <h1>Register</h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <label>Username <input name="username" required></label>
+  <label>Password <input type="password" name="password" minlength="6" required></label>
+  <button>Register</button>
+</form>
+<%- include('partials/footer') %>

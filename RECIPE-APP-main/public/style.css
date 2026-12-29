@@ -1,0 +1,32 @@
+:root { --plum:#3d1f3a; --tomato:#c8371f; --saffron:#f2b33d; --basil:#2f6b45; --flour:#fbfaf6; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:Karla, sans-serif; color:var(--plum); background:var(--flour); line-height:1.6; }
+h1,h2,h3 { font-family:Fraunces, serif; line-height:1.2; }
+a { color:var(--tomato); }
+nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 5%; background:var(--plum); border-bottom:8px solid var(--saffron); }
+nav div { display:flex; flex-wrap:wrap; gap:1.2rem; align-items:center; }
+nav a { color:var(--flour); text-decoration:none; }
+nav a:hover { color:var(--saffron); }
+.brand { font:800 1.4rem Fraunces, serif; }
+nav form { margin:0; }
+main { max-width:1050px; margin:auto; padding:2rem 1rem; }
+/* gingham tablecloth */
+.hero { padding:3rem 1rem; margin-bottom:2rem; text-align:center; background:repeating-linear-gradient(0deg,#c8371f33 0 30px,transparent 30px 60px), repeating-linear-gradient(90deg,#c8371f33 0 30px,transparent 30px 60px); }
+.hero h1 { font-size:clamp(2rem,6vw,3.5rem); margin:0; }
+.hero h1, .hero p { background:var(--flour); width:fit-content; max-width:100%; margin-inline:auto; padding:.3rem 1rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.5rem; }
+.card { background:#fff; text-decoration:none; color:var(--plum); border:2px solid var(--plum); border-radius:120px 120px 10px 10px; overflow:hidden; text-align:center; }
+.card:hover, .card:focus-visible { border-color:var(--tomato); box-shadow:6px 6px 0 var(--saffron); }
+.photo { position:relative; height:190px; display:grid; place-items:center; font-size:4rem; background:var(--saffron); overflow:hidden; }
+.photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.big { height:320px; }
+.panel { max-width:480px; margin:auto; background:#fff; padding:2rem; border-top:8px solid var(--basil); }
+.wide { max-width:750px; }
+label { display:block; font-weight:700; margin-bottom:1rem; }
+input, textarea { display:block; width:100%; padding:.6rem; border:1px solid #998; font:inherit; }
+button, .btn { background:var(--basil); color:#fff; border:0; border-radius:20px; padding:.45rem 1.2rem; font:700 1rem Karla,sans-serif; text-decoration:none; cursor:pointer; }
+.danger, nav button { background:var(--tomato); }
+.actions { display:flex; gap:1rem; align-items:center; }
+.comment { display:flex; justify-content:space-between; align-items:center; gap:1rem; border-bottom:1px dashed #bbb; }
+.pre { white-space:pre-line; }
+.error { color:var(--tomato); }

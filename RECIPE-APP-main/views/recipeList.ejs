@@ -1,0 +1,8 @@
+<%- include('partials/navbar') %>
+<header class="hero">
+  <h1>What’s cooking today?</h1>
+  <p>Recipes from every kitchen at the table.</p>
+</header>
+<% if (!recipes.length) { %><p>No recipes yet. <a href="/recipes/new">Add the first one</a>.</p><% } %>
+<%- include('partials/cards') %>
+<%- include('partials/footer') %>

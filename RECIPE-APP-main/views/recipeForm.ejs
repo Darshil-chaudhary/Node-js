@@ -1,0 +1,10 @@
+<%- include('partials/navbar') %>
+<form class="panel" method="post" action="<%= recipe ? '/recipes/' + recipe.id : '/recipes' %>">
+  <h1><%= recipe ? 'Edit recipe' : 'Add recipe' %></h1>
+  <label>Title <input name="title" required value="<%= recipe ? recipe.title : '' %>"></label>
+  <label>Image URL (optional) <input type="url" name="imageUrl" value="<%= recipe ? recipe.imageUrl : '' %>"></label>
+  <label>Ingredients, one per line <textarea name="ingredients" rows="6" required><%= recipe ? recipe.ingredients : '' %></textarea></label>
+  <label>Instructions <textarea name="instructions" rows="8" required><%= recipe ? recipe.instructions : '' %></textarea></label>
+  <button>Save recipe</button>
+</form>
+<%- include('partials/footer') %>

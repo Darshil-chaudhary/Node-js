@@ -1,0 +1,6 @@
+<%- include('partials/navbar') %>
+<div class="panel">
+  <h1>Users</h1>
+  <% users.forEach(u => { %><p><%= u.username %>: <%= u.role %>, <%= u.recipes.length %> recipe(s)</p><% }) %>
+</div>
+<%- include('partials/footer') %>

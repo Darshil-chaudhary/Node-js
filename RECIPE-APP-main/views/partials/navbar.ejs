@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Shared Table</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="/recipes">🍲 The Shared Table</a>
+  <div>
+    <% if (user) { %>
+      <a href="/recipes">All recipes</a>
+      <a href="/my-recipes">My recipes</a>
+      <a href="/recipes/new">Add recipe</a>
+      <% if (user.role === 'admin') { %><a href="/admin/users">Users</a><% } %>
+      <form action="/logout" method="post"><button>Sign out (<%= user.username %>)</button></form>
+    <% } else { %>
+      <a href="/login">Log in</a>
+      <a href="/register">Register</a>
+    <% } %>
+  </div>
+</nav>
+<main>

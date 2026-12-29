@@ -1,0 +1,9 @@
+<div class="grid">
+  <% recipes.forEach(r => { %>
+    <a class="card" href="/recipes/<%= r.id %>">
+      <div class="photo">🥘<% if (r.imageUrl) { %><img src="<%= r.imageUrl %>" alt="<%= r.title %>"><% } %></div>
+      <h3><%= r.title %></h3>
+      <p>By <%= r.author ? r.author.username : 'unknown' %></p>
+    </a>
+  <% }) %>
+</div>

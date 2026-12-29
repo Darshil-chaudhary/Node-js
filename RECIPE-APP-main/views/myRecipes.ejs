@@ -1,0 +1,5 @@
+<%- include('partials/navbar') %>
+<h1>My recipes</h1>
+<% if (!recipes.length) { %><p>Your recipe box is empty. <a href="/recipes/new">Add a recipe</a>.</p><% } %>
+<%- include('partials/cards') %>
+<%- include('partials/footer') %>
